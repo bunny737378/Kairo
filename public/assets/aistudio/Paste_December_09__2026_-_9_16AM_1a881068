@@ -1,0 +1,168 @@
+# Kairo — native Android build prompt
+
+Copy everything from **START PROMPT** through **END PROMPT** into your Android coding agent.
+
+---
+
+# START PROMPT
+
+You are a senior Android engineer and product designer. Build **Kairo**, an original, polished, native Android movie and TV tracking app. Deliver actual working Android source code and a runnable debug APK—not a website, WebView, PWA, React Native app, design mockup, or static prototype.
+
+## 1. Product and non-negotiables
+
+- App name: **Kairo**. It is a personal home for films and television: discover, save, track, and remember stories.
+- Build with **Kotlin + Jetpack Compose**, Material 3, Android Studio and Gradle. Java is acceptable only for an isolated library if needed; the app itself should be Kotlin.
+- Three top-level destinations only: **Home**, **Search**, and **Profile**. Detail pages and library tools open from these destinations and are real screens—not additional bottom tabs.
+- No Kairo account, login, signup, social login, or cloud backend. The app opens straight to Home. Profile is a local personal space, not an account.
+- **TMDB is the only external metadata integration in this version.** Do not integrate Trakt, Simkl, MDBList, WeTrakr, IMDb, Rotten Tomatoes, Metacritic, streaming services, or any other tracking/ratings provider. Do not make nonfunctional “connect provider” buttons.
+- The user enters their own **TMDB API Read Access Token** in **Profile → TMDB connection**. Do not embed a developer token in the APK, repository, resources, screenshots, logs, or documentation. Never ask the user to send a token in a chat message.
+- TMDB requires an API credential for requests. No login to Kairo is required, but live discovery and search are unavailable until the token is configured. Make that distinction explicit and friendly.
+- Local tracking must genuinely persist on-device across app restarts. Do not build a UI-only simulation or silently reset data.
+- Scope: implement the three main tabs and the fully working supporting flows specified below. This is the first version, not a claim to have reproduced every Cinopsys feature. Omit unfinished features rather than pretending they work.
+- Do not copy Cinopsys, Telegram, Yuma, or Metrolist layouts, assets, iconography, wording, or source. Borrow only broad ideas: Cinopsys's tracking usefulness, Telegram's responsive touch feel, Yuma's careful motion, and Metrolist's native polish. Kairo must be recognizable as its own product.
+
+## 2. Art direction: “midnight screening room”
+
+Create a rich, considered Android interface that feels designed by a human—not a website dashboard, default Material template, generic glowing AI design, or an identical clone. Movie artwork should be the visual focus. The UI around it should be quiet, confident, tactile, and easy to use one-handed.
+
+### Fixed visual system
+
+Use these five base colors. Real film imagery may naturally contain other colors; do not introduce extra decorative accent palettes.
+
+- App background: **#101721** — deep blue-black, not pure black.
+- Raised surfaces: **#1B2734** — distinct but understated.
+- Primary text/icons: **#F1F4F3**.
+- Secondary text/icons: **#AAB8C2**.
+- Kairo accent: **#F4A58A** — soft warm coral used intentionally for active navigation, progress, highlights, and primary actions. Dark text on coral surfaces must pass contrast checks.
+
+Use very subtle opacity variations of these colors for separators, scrims, and disabled states. Dark mode is the designed default. Support a legible light/system option only if fully implemented, with a separately accessible palette; do not simply invert colors.
+
+- Typography: **Manrope** for display and section headings and Android's system sans/Roboto for body. Bundle a correctly licensed font, and fall back to system sans if necessary. Maximum two families. Title sizes: hero 28–32sp bold; screen titles 28sp bold; section titles 19–20sp semibold; body 14–16sp with comfortable line height; utility labels 12–13sp, never unreadably tiny. Respect Android font scaling.
+- Layout: 20dp horizontal page margin, 8dp base rhythm. Section gaps 28–32dp, card gaps 12dp. 48dp minimum interactive targets. No unnecessary borders. Use 20–24dp radii for featured surfaces, 12–16dp for posters, fully rounded chips. System bars transparent or background-matched with appropriate insets; never draw important controls underneath them.
+- Icons: coherent Material Symbols Rounded (outline when inactive, filled when selected). No emoji as icons. Icons accompany readable labels where helpful.
+- Signature element: a **wide, asymmetrical “Now Showing” editorial feature** on Home. A real backdrop occupies the right and top of a large card, blended into a restrained left/bottom scrim; title and contextual metadata sit over the safe dark region. Below it, a real poster rail feels like a film shelf. Do not cover the screen with cards.
+- Navigation: a compact rounded floating bottom dock with **Home / Search / Profile**; 68dp high with 16dp side inset, respecting gesture navigation inset. It has a dark raised surface, a coral selected pill and icon, and clear text labels. Keep enough bottom content padding so it never covers the last item. On scroll it may subtly recede but must remain reachable; avoid complicated draggable behavior.
+- Motion: natural shared-axis fade/slide for screens, 180–250ms. Poster tap gives a restrained press scale, bottom sheets spring smoothly, and progress fills animate gently. Respect system animator scale and reduced motion. Blur is optional and must not hurt readability or frame rate; use an opaque fallback on older devices. No gratuitous bouncing, particle effects, or endless autoplay carousel.
+- Accessibility: semantic labels for every icon, TalkBack support, visible focus, sufficient contrast, larger text, keyboard/back handling, accessible error messages and loading states. Respect RTL and long translated titles. Test on a narrow 360dp phone and a larger phone.
+
+## 3. Information architecture
+
+The app starts on Home. The bottom dock is visible on Home, Search, and Profile. Nested detail screens use a top back action and Android back gesture, with dock hidden where it would interfere. Save/restore the current tab and scroll state when switching. Avoid nested scroll conflicts.
+
+### A. Home — a living movie journal
+
+**Top area**
+- Left: small “KAIRO” wordmark with a custom simple abstract frame/film-mark, then a time-aware greeting such as “Good evening” and a compact subtitle “Your next story starts here.” If time-aware greeting is difficult to localize reliably, use “Welcome to Kairo.”
+- Right: circular search shortcut opens Search. Do not show a notification bell unless notifications actually work.
+- Below: small scrollable filter pills **For you / Movies / Series**. “For you” is a neutral discovery mix—not a claim of an AI algorithm. Movie and Series filter all relevant home discovery rows.
+
+**Featured story**
+- “NOW SHOWING” kicker with a small coral dot; beneath, a large landscape card about 210–240dp high showing the first suitable item from the current trending response with a real backdrop.
+- On the left: title, year, Movie/Series, TMDB score only if available; a short overview clamped to two lines. On the right: clear poster/backdrop composition. Bottom actions: **Details** and a small bookmark toggle. Tap backdrop opens title details. Use scrims for readable text; don't obscure faces with UI.
+- No invented editorial headlines or fake ratings. Rotate only through real loaded items with small manually selectable indicators, no auto-rotation.
+
+**Personal section, appearing when there is local data**
+- **Continue watching**: shows followed series with unwatched aired episodes. Horizontal landscape cards contain show poster, title, `S02 · E04` if known, progress bar and “Next episode” action. Marking watched updates every relevant screen immediately.
+- **Your watchlist**: compact poster row with a “See all” action to a local library screen. If empty, show a single tasteful nonintrusive empty state: “Your watchlist is waiting.” + “Explore titles” opening Search.
+- **Coming up**: the next relevant dated releases for tracked shows and saved movies when the available TMDB data actually supplies dates. Tapping opens the personal calendar. Hide if no known upcoming dates; don't invent dates.
+
+**Discovery**
+- Rows: **Trending this week**, **Popular movies**, **Popular series**, **Top rated**, and **Coming soon**. Use real endpoint-specific data and accurate headings. Each row has a title, a short secondary descriptor, and a “See all” arrow opening a paginated list. Horizontal poster cards 112–128dp wide with 2:3 artwork, title at most two lines, year and type, and a discreet bookmark button; keep artwork clean without huge badges.
+- Feed should load sections independently so a failed section doesn't erase successful ones. Cache last successful results, show appropriate loading placeholders, support pull-to-refresh and pagination, and preserve local data when offline.
+- First launch without a token: show the Home layout, local sections, and a meaningful connection card: **“Bring Kairo to life”** / “Add your TMDB API Read Access Token to discover movies and series. No Kairo account needed.” Button **Set up TMDB** opens Profile → TMDB connection. Do not fill the screen with fake posters.
+
+### B. Search — discovery with useful controls
+
+- Large **Search** title and a prominent 52dp rounded search field: leading search icon, hint “Movies, series, people”, trailing clear button. Tap Search tab focuses the field; honor IME insets, Android back hides keyboard first.
+- Debounce input about 350ms, ignore blank input, cancel stale requests, handle CJK composition properly, and retain typed text when rotating. Support one-character search only if TMDB returns meaningful results; otherwise state the minimum clearly. Provide incremental loading with pagination.
+- Filter chips directly below: **All / Movies / Series / People**. Filter via appropriate TMDB search endpoints; don't treat people as movies. Explicitly handle no results, network error, missing token, invalid token, loading, and rate limit with usable retry.
+- Empty query: show **Recent searches**, stored on-device with delete individual / clear all; below show **Explore** category chips for real TMDB genres and **Popular right now** using actual TMDB data. Genre chip opens an actual discover result screen with correct genre and media type.
+- Result layout: a vertical list of 72 × 108dp poster thumbnails on the left, title, year, type and score when available, two-line overview on the right, and a small add/remove bookmark action for movies/series. People have a circular/rounded portrait and known-for subtitle, not a bookmark button. Tapping opens the corresponding detail screen.
+- Movie/series result overflow can provide **Add to watchlist**, **Mark watched**, and **Add to list**. Each action immediately writes to the local database. Show undo where feasible.
+- Search results must come from TMDB. Do not fabricate titles or call the app “offline search” when no cached results exist.
+
+### C. Profile — personal space and settings
+
+This is an offline local profile; no login. Use a composed screen, not a plain stack of Android default settings rows.
+
+**Header**
+- Heading **Your space**, smaller text “A little corner for everything you watch.”
+- Local avatar: circle with an initial. Tapping **Edit** opens a bottom sheet for display name and a selection of locally provided color/shape avatars. Defaults to “Movie lover”. Save locally; do not request contacts or photos.
+- Stats summary: three evenly spaced values in a single raised rounded strip: **Watched**, **Watchlist**, **Hours**. Derive them from local data and show 0 honestly. Hours are calculated only from known runtimes and clearly described as estimates.
+
+**Your library**
+- Large two-column action tiles: **Watchlist**, **History**, **Your lists**, **Calendar**. Each opens a functional nested screen. Below, a smaller **Viewing insights** row opens real stats. Use meaningful icons and secondary counts.
+- Watchlist: tabs Movies/Series, sort by recently added, title, release date; genre/year filtering when metadata is known. Remove confirmation with undo; opening title opens details.
+- History: chronological watch events, with unknown dates explicitly grouped if supported. Allow edit/remove, preserve rewatches as separate events. No hardcoded data.
+- Lists: create, rename, delete with confirmation; add/remove movie/series from details; reorder manually and sort by date/title. Each item belongs to a local list only. Empty states must point to real actions.
+- Calendar: month navigation, days with actual known release/air events from followed/saved titles. Show a chronological list under the month grid; open details. Label dates as provided by TMDB, show unknowns separately, and don't promise region-specific release dates when not available. Cached data may be stale and should say so. A missing token does not delete existing personal items.
+- Viewing insights: genuine counts, estimated minutes, top genres and personal rating distribution from local watched data only. Handle zero and unknown runtime without misleading numbers. Do not present TMDB community ratings as the user's own ratings.
+
+**Settings, grouped into visually coherent rounded sections**
+1. **TMDB connection** — connection status, open token screen; exact flow below.
+2. **Appearance** — Dark / System / Light only when implemented with complete palettes; poster density standard/compact and reduced motion toggle if implemented. Changes persist.
+3. **Content preferences** — preferred language, region for supported TMDB queries, and **Hide episode spoilers** (default on). Spoiler mode hides episode name, overview and still for unwatched episodes with a reveal action. Clear the difference between local app preference and metadata availability.
+4. **Data & storage** — local export/import and clear image cache; accessible clear-library option with strong confirmation. Exports exclude the TMDB token by default. Export via Android Storage Access Framework and versioned JSON; import validates schema and offers merge or replace with clear warning. No filesystem-wide permissions.
+5. **About Kairo** — app version, open-source licenses, privacy explanation, TMDB attribution and link. Explain that library data stays on this device and metadata requests go directly to TMDB. No analytics or third-party tracking in this version.
+
+**TMDB connection screen**
+- Explain exactly: “Kairo doesn’t need a Kairo login. TMDB requires an API Read Access Token to load its catalog. Your token stays on this device.” Link to `https://www.themoviedb.org/settings/api` in an external browser.
+- Provide a labeled secure text field **API Read Access Token** with paste, show/hide, and clear. No sample token. Accept the raw bearer token (trim accidental whitespace and an optional pasted `Bearer ` prefix), validate nonempty input, and never log or display it in full.
+- **Test & save** makes a real authenticated request to a lightweight TMDB endpoint, distinguishes invalid credentials (401/403), offline, rate limiting and server failure. Only replace the previous saved token after successful validation. Display **Connected**, **Not connected**, or a precise error. A disabled test while in flight and accessibility announcements prevent double submission.
+- **Remove token** requires confirmation, clears the secret and network caches where appropriate, but preserves user-created watchlists and watch history. A later valid token resumes catalog access.
+- Store token encrypted at rest using Android Keystore-backed encryption with a current maintained solution compatible with chosen SDKs. Check current Android documentation instead of relying blindly on deprecated security libraries. Exclude it from Android automatic backup and all manual exports. Never put it in logs, analytics, crash reports, URLs, clipboard history generated by the app, saved state, or source control. It must only be transmitted over HTTPS in `Authorization: Bearer <token>` to the TMDB API host. Never send it to image hosts, trailers, or other origins. A user-owned token in a client app cannot be protected against a fully compromised/rooted device; don't claim absolute secrecy.
+
+## 4. Detail and tracking flows
+
+These screens are reachable from Home/Search and make the three-tab app genuinely useful:
+
+### Movie / series detail
+- Immersive top backdrop with a readable dark gradient, top back button and bookmark. Poster overlaps the lower edge neatly. Beneath: actual title, year, original title where different, genres, runtime if known, TMDB rating with vote count, and actual release/status. Show an em dash or omit absent values; never fabricate.
+- Main buttons: **Watchlist** toggle and **Mark watched**. For shows, offer **Follow** plus the show-level state; don't automatically mark all episodes watched without explicit confirmation. Provide local personal rating 0.5–5 stars in half-star increments with “Your rating” label, separate from TMDB score; editing or clearing persists. A watch event allows optional watch date and optional private note.
+- Expandable overview, cast horizontal rail, creators/director where data exists, trailer button only when TMDB supplies a valid official video link. Open the verified video URL in the user's browser or YouTube app; do not stream films/episodes within Kairo. Include similar/recommended titles from TMDB if returned.
+- Show **Seasons & episodes** for TV: season selector, rows with episode number, air date and watched toggle; mark episode, season or whole show watched with confirmation for bulk action. Persist episode state using TMDB series ID + season + episode. Treat future/unreleased episodes carefully: confirm before marking watched. Track next unwatched *aired* episode from available metadata. Specials (season 0) are opt-in for progress, and missing air dates should be shown as unknown rather than treated as already aired.
+- Provide **Add to list** picker and create-list action. Return to prior screen with updated data.
+- Person detail: photo, name, biography, known-for and filmography loaded from TMDB with movie/TV grouping. Only show fields the API provides.
+- Empty images: use a calm neutral movie/portrait placeholder with a descriptive accessibility label, not fabricated poster art. If a token is removed or network fails, show locally cached details if available with a clear stale/offline label.
+
+## 5. Data and TMDB integration
+
+- Use Retrofit + OkHttp + Kotlin serialization/Moshi, coroutines/Flow, ViewModels, repository layer, Room for durable structured data, DataStore for non-secret settings, Coil for images, Navigation Compose, and WorkManager only if an actual background job is implemented. Use current stable compatible versions pinned in the version catalog; Gradle wrapper must be included. Keep architecture practical: `ui`, `domain` if helpful, `data/local`, `data/remote`, and `data/repository`.
+- Base API: `https://api.themoviedb.org/3/`. Auth via bearer header as described. Image URL configuration comes from TMDB `/configuration`, cache it, and select size appropriate for the view. Fall back gracefully if configuration is temporarily unavailable; avoid downloading original-sized posters into small cards.
+- Wire real endpoints for trending, popular movies/TV, top rated, upcoming movies, search multi or type-specific search, movie/TV details, seasons, episode details, credits, videos, person details/credits, genres, and genre discovery. Fetch paginated results and handle API errors carefully. Where appropriate, use `append_to_response` and avoid excessive duplicate requests. Do not assume every response has `media_type`; infer it from the endpoint for typed results.
+- Image loading uses TMDB image host with no auth header. Cache metadata with an explicit stale strategy; cache controls must not delete personal data. Gracefully handle offline/429/timeouts and retry with bounded backoff where sensible. Never write auth headers to logs.
+- Store local media references by composite key **(TMDB ID, media type)**, plus cached display data. Separate tables/entities for watchlist, watch events, ratings, custom lists and members, followed series, watched episodes, and cached metadata as needed. Use transactions for bulk episode changes and import; don't overwrite history unintentionally. A deletion of cached metadata must not delete user history.
+- User library is local to this device. It persists across app restarts but is not automatically synced to other devices; export/import is the explicit transfer path. Uninstalling or clearing app data can remove it. No fake cloud sync.
+- TMDB is a metadata source, not a video streaming service. Do not invent watch-provider availability, external scores, recommendations “for you” from proprietary services, real-time notifications, or playback. Notifications/widgets are outside this first version; don't leave dead switches for them.
+- Attribution in About must use an approved TMDB logo and the exact notice: **“This product uses the TMDB API but is not endorsed or certified by TMDB.”** Link to TMDB. Check current TMDB terms and licensing before distributing; developer API is intended for qualifying non-commercial use.
+
+## 6. Implementation and quality requirements
+
+- Set a clear application ID such as `app.kairo.tracker`, app label Kairo, adaptive launcher icon using the Kairo mark, appropriate target SDK as supported by the current stable toolchain, and a practical minimum SDK of 26 unless a dependency truly requires otherwise. Ship a working debug build; do not claim a release APK is signed unless it actually is.
+- Every control must either work or be omitted. Do not leave TODO buttons, placeholder pages, mock network data, fake statistics, or a decorative profile that loses data.
+- Clear error states for no token, wrong token, missing internet, empty response, API limit, image failure, and cache stale. Skeletons should match actual layout. Preserve independent local functions during network failures.
+- Use system insets properly, ensure bottom dock never overlaps content, avoid jank during scrolling, limit image memory, use lazy lists with stable keys, and prevent duplicate network calls.
+- Write unit tests for token normalization and validation flow, repository/error mapping, search debounce, local watched/progress calculations, and import validation. Add Compose navigation/UI tests for first-launch setup, navigation, watchlist persistence and error states. Use fake API responses in tests only; production UI must not display fake data.
+- Build with Gradle, run the relevant tests, and report the actual results. If no token or emulator is available, explicitly state which live/end-to-end checks were not run—do not imply they passed. Provide the generated APK path and concise install steps; do not commit a real token.
+
+## 7. Definition of done
+
+1. On fresh install, Home opens without any login and explains why a TMDB token is needed. Local Profile and settings remain usable.
+2. Profile → TMDB connection securely tests and saves the user's token; a valid token unlocks live Home and Search, and an invalid token shows a useful message.
+3. Search finds real movies, shows and people, with type filters and proper paging; title/person details show real metadata.
+4. Add/remove watchlist, local lists, watched entries, episode progress, personal ratings and notes survive a process restart; the visible Home/Profile stats update consistently.
+5. A personal calendar and insights derive from real local tracking plus available TMDB data without inventing results. Offline and missing-data situations are honest.
+6. The design matches the exact Kairo direction above, feels native on small Android phones, supports dark mode, accessibility and system back, and does not replicate another app's visual identity.
+7. A debug APK is built and the agent lists tests completed, remaining limitations, and the APK's exact location.
+
+# END PROMPT
+
+---
+
+## Reference notes
+
+- Cinopsys's [official feature overview](https://cinopsysapp.com/) and [Google Play listing and screenshots](https://play.google.com/store/apps/details?id=com.cinopsys.movieshows) informed the tracking scope. The public screenshots show compact tracking lists, progress, calendar and profile; Kairo's visual design above is intentionally different.
+- [Metrolist](https://github.com/MetrolistGroup/Metrolist) and [YumaPlayer](https://github.com/MuwMx/YumaPlayer) informed the native polish and motion direction, not a source-code or screen copy.
+- TMDB documents [application authentication](https://developer.themoviedb.org/docs/authentication-application), [image configuration](https://developer.themoviedb.org/docs/image-basics), and [attribution and API usage](https://developer.themoviedb.org/docs/faq). TMDB requires an API key or read token even though Kairo itself needs no user login.
+
+[I'm going to compile this app on GitHub so make sure to make a perfect build.yml and I want realse veirosn directly ]

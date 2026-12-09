@@ -1,0 +1,6 @@
+{
+  "name": "Kairo",
+  "description": "Personal native Android movie and TV tracking app powered by TMDB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
