@@ -74,7 +74,7 @@ jobs:
           fi
 
       - name: Run Unit Tests
-        run: gradle :app:testDebugUnitTest --tests "com.example.KairoUnitTests" --tests "com.example.ExampleUnitTest" --stacktrace
+        run: gradle :app:testDebugUnitTest --tests "wot.kairo.KairoUnitTests" --tests "wot.kairo.ExampleUnitTest" --stacktrace
 
       - name: Build Release APK
         run: gradle :app:assembleRelease --stacktrace

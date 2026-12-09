@@ -1,27 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kairo</string>
-    <string name="kairo_wordmark">KAIRO</string>
+    <string name="kairo_wordmark">Kairo</string>
     <string name="nav_home">Home</string>
     <string name="nav_search">Search</string>
     <string name="nav_profile">Profile</string>
 
-    <string name="greeting_morning">Good morning</string>
-    <string name="greeting_afternoon">Good afternoon</string>
-    <string name="greeting_evening">Good evening</string>
-    <string name="greeting_subtitle">Your next story starts here.</string>
+    <string name="home_greeting_primary">Your cinema, in one place</string>
+    <string name="home_greeting_secondary">Track films, series, and releases with calm clarity.</string>
 
-    <string name="filter_for_you">For you</string>
+    <string name="filter_all">All</string>
     <string name="filter_movies">Movies</string>
     <string name="filter_series">Series</string>
-    <string name="filter_all">All</string>
     <string name="filter_people">People</string>
 
-    <string name="now_showing_kicker">NOW SHOWING</string>
+    <string name="spotlight_kicker">FEATURED</string>
     <string name="action_details">Details</string>
     <string name="action_see_all">See all</string>
-    <string name="action_explore_titles">Explore titles</string>
-    <string name="action_set_up_tmdb">Set up TMDB</string>
+    <string name="action_explore">Explore</string>
     <string name="action_retry">Retry</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_save">Save</string>
@@ -30,67 +26,63 @@
     <string name="action_undo">Undo</string>
     <string name="action_edit">Edit</string>
     <string name="action_back">Navigate back</string>
+    <string name="action_open_dns_settings">Open Network &amp; DNS</string>
 
-    <string name="home_setup_title">Bring Kairo to life</string>
-    <string name="home_setup_body">Add your TMDB API Read Access Token to discover movies and series. No Kairo account needed.</string>
-    <string name="home_watchlist_empty_title">Your watchlist is waiting.</string>
-    <string name="home_watchlist_empty_subtitle">Save films and shows you want to remember for later.</string>
+    <string name="home_library_empty_title">Your personal library starts here</string>
+    <string name="home_library_empty_subtitle">Save films and series to track what you want to watch next.</string>
 
     <string name="section_continue_watching">Continue watching</string>
     <string name="section_your_watchlist">Your watchlist</string>
-    <string name="section_coming_up">Coming up</string>
-    <string name="section_trending">Trending this week</string>
-    <string name="section_trending_desc">What audiences are watching right now</string>
+    <string name="section_trending">Trending</string>
     <string name="section_popular_movies">Popular movies</string>
-    <string name="section_popular_movies_desc">Widely discussed feature films</string>
     <string name="section_popular_series">Popular series</string>
-    <string name="section_popular_series_desc">Current television standouts</string>
-    <string name="section_top_rated">Top rated</string>
-    <string name="section_top_rated_desc">Critically acclaimed favorites on TMDB</string>
     <string name="section_coming_soon">Coming soon</string>
-    <string name="section_coming_soon_desc">Upcoming theatrical releases</string>
 
     <string name="search_title">Search</string>
     <string name="search_hint">Movies, series, people</string>
     <string name="search_clear">Clear search</string>
     <string name="search_recent">Recent searches</string>
     <string name="search_clear_all">Clear all</string>
-    <string name="search_explore_genres">Explore genres</string>
-    <string name="search_popular_now">Popular right now</string>
+    <string name="search_explore_genres">Explore by genre</string>
+    <string name="search_popular_now">Popular now</string>
 
     <string name="profile_title">Your space</string>
-    <string name="profile_subtitle">A little corner for everything you watch.</string>
-    <string name="profile_default_name">Movie lover</string>
+    <string name="profile_subtitle">Local to this device. No account needed.</string>
+    <string name="profile_default_name">Cinema fan</string>
     <string name="profile_stat_watched">Watched</string>
-    <string name="profile_stat_watchlist">Watchlist</string>
-    <string name="profile_stat_hours">Hours</string>
-    <string name="profile_hours_estimate_note">Hours are estimated from known runtimes only.</string>
+    <string name="profile_stat_saved">Saved</string>
+    <string name="profile_stat_hours">Est. hours</string>
+    <string name="profile_hours_estimate_note">Estimated from logged items with known runtimes.</string>
 
     <string name="library_title">Your library</string>
     <string name="library_watchlist">Watchlist</string>
     <string name="library_history">History</string>
-    <string name="library_lists">Your lists</string>
+    <string name="library_lists">Lists</string>
     <string name="library_calendar">Calendar</string>
     <string name="library_insights">Viewing insights</string>
 
-    <string name="settings_tmdb">TMDB connection</string>
+    <string name="settings_title">Settings</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_content">Content preferences</string>
+    <string name="settings_network_dns">Network &amp; DNS</string>
     <string name="settings_data">Data &amp; storage</string>
-    <string name="settings_about">About Kairo</string>
+    <string name="settings_about">About</string>
 
-    <string name="tmdb_connection_title">TMDB connection</string>
-    <string name="tmdb_connection_explanation">Kairo doesn\u2019t need a Kairo login. TMDB requires an API Read Access Token to load its catalog. Your token stays on this device.</string>
-    <string name="tmdb_token_label">API Read Access Token</string>
-    <string name="tmdb_test_and_save">Test &amp; save</string>
-    <string name="tmdb_remove_token">Remove token</string>
-    <string name="tmdb_status_connected">Connected</string>
-    <string name="tmdb_status_not_connected">Not connected</string>
-    <string name="tmdb_attribution_notice">This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+    <string name="dns_title">Network &amp; DNS</string>
+    <string name="dns_scope_notice">Applies only to network requests inside Kairo (catalog metadata and artwork). Does not change device-wide DNS or act as a VPN.</string>
+    <string name="dns_test_connection">Test connection</string>
+    <string name="dns_reset_default">Reset to system default</string>
+    <string name="dns_adguard_filter_note">Note: AdGuard DNS may filter certain domains or trackers.</string>
+    <string name="dns_privacy_policy">Privacy policy</string>
+
+    <string name="attribution_tvmaze">Television metadata, episode schedules, and cast data provided by TVmaze under CC BY-SA 4.0.</string>
+    <string name="attribution_itunes">Film metadata, artwork, and official previews provided via the public Apple iTunes Search API.</string>
 
     <string name="cd_poster_placeholder">Poster placeholder</string>
     <string name="cd_portrait_placeholder">Portrait placeholder</string>
     <string name="cd_backdrop_placeholder">Backdrop image</string>
-    <string name="cd_bookmark_add">Add to watchlist</string>
+    <string name="cd_bookmark_add">Save to watchlist</string>
     <string name="cd_bookmark_remove">Remove from watchlist</string>
+    <string name="cd_open_search">Open search</string>
+    <string name="cd_open_profile">Open profile</string>
 </resources>

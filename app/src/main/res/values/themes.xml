@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Kairo" parent="android:Theme.DeviceDefault.NoActionBar">
-        <item name="android:windowBackground">#101721</item>
+        <item name="android:windowBackground">#10151E</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>

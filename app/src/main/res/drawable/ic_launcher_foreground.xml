@@ -1,19 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer cinema frame silhouette (centered inside 66dp safe zone: 21..87) -->
+
+    <!-- Asymmetrical Kairo Aperture Mark inside the 66dp adaptive safe zone (21..87) -->
+    <!-- Subtle framed optical glass plate -->
     <path
-        android:fillColor="#F4A58A"
-        android:pathData="M34,26 L74,26 C78.4,26 82,29.6 82,34 L82,74 C82,78.4 78.4,82 74,82 L34,82 C29.6,82 26,78.4 26,74 L26,34 C26,29.6 29.6,26 34,26 Z M35,34 C34.4,34 34,34.4 34,35 L34,73 C34,73.6 34.4,74 35,74 L73,74 C73.6,74 74,73.6 74,73 L74,35 C74,34.4 73.6,34 73,34 Z" />
-    <!-- Bold Kairo aperture / K mark inside frame -->
+        android:pathData="M34,26 L74,26 Q82,26 82,34 L82,74 Q82,82 74,82 L34,82 Q26,82 26,74 L26,34 Q26,26 34,26 Z"
+        android:fillColor="#18202C"
+        android:strokeColor="#2DF2F5F6"
+        android:strokeWidth="1.2" />
+
+    <!-- Primary left film-frame blade with angled aperture cut-out -->
+    <path android:pathData="M36,33 C36,31.3 37.3,30 39,30 L45.5,30 C47.2,30 48.5,31.3 48.5,33 L48.5,51.2 L42.8,56.5 L48.5,61.8 L48.5,75 C48.5,76.7 47.2,78 45.5,78 L39,78 C37.3,78 36,76.7 36,75 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="36"
+                android:startY="30"
+                android:endX="49"
+                android:endY="78">
+                <item android:offset="0.0" android:color="#F7FAFB" />
+                <item android:offset="1.0" android:color="#D4DEE6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Upper-right warm coral aperture blade (sculpted frame facet) -->
+    <path android:pathData="M53.5,52.2 L66.2,31.6 C67.1,30.2 68.7,29.6 70.3,30.2 L74.2,31.7 C76.1,32.4 76.7,34.7 75.5,36.4 L61.6,55.2 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="54"
+                android:endX="76"
+                android:endY="31">
+                <item android:offset="0.0" android:color="#F0A58D" />
+                <item android:offset="1.0" android:color="#F6C3B1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Lower-right secondary film blade completing the asymmetrical K around the open central aperture -->
+    <path android:pathData="M56.2,58.6 L63.5,55.4 L75.8,73.1 C77.0,74.8 76.2,77.1 74.3,77.8 L69.8,79.2 C68.2,79.7 66.5,79.0 65.6,77.6 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="56"
+                android:startY="56"
+                android:endX="76"
+                android:endY="79">
+                <item android:offset="0.0" android:color="#F2F5F6" />
+                <item android:offset="1.0" android:color="#B7C6D2" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Crisp subtle highlight rim on upper aperture cut -->
     <path
-        android:fillColor="#F1F4F3"
-        android:pathData="M42,40 L48.5,40 L48.5,52.2 L59.5,40 L67.5,40 L55.2,53.3 L68,68 L59.8,68 L48.5,54.8 L48.5,68 L42,68 Z" />
-    <!-- Coral screening indicator dot -->
-    <path
-        android:fillColor="#F4A58A"
-        android:pathData="M65,45 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+        android:pathData="M54.2,52.0 L67.1,31.4"
+        android:strokeColor="#66FFFFFF"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round" />
 </vector>
